@@ -1,0 +1,31 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body {
+    @apply font-sans bg-slate-50 text-navy-900;
+  }
+}
+
+.math-grid-bg {
+  background-image:
+    radial-gradient(circle at 18% 22%, rgba(90, 168, 245, 0.14), transparent 36%),
+    radial-gradient(circle at 82% 78%, rgba(201, 162, 39, 0.14), transparent 38%),
+    linear-gradient(rgba(184, 221, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(184, 221, 255, 0.06) 1px, transparent 1px);
+  background-size: auto, auto, 42px 42px, 42px 42px;
+}
+
+.no-select {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}

@@ -1,0 +1,37 @@
+# Dependencies
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/.env.local
+frontend/.env.production.local
+
+# Maven / Java
+backend/target/
+*.class
+*.jar
+*.war
+*.log
+
+# Local secrets & environment
+.env
+.env.*
+!.env.example
+!frontend/.env.example
+backend/src/main/resources/application-local.yml
+
+# Uploaded certificate templates & generated PDFs
+uploads/
+backend/uploads/
+certificates/
+*.pdf
+!docs/*.pdf
+
+# IDE / OS
+.idea/
+.vscode/
+*.iml
+Thumbs.db
+.DS_Store
+
+# k6 reports with raw data
+load-tests/results/

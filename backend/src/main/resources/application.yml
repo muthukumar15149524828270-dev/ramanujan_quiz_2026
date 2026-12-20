@@ -1,0 +1,80 @@
+server:
+  port: ${PORT:8080}
+  compression:
+    enabled: true
+    mime-types: application/json,text/plain,text/css,application/javascript
+    min-response-size: 1024
+  tomcat:
+    threads:
+      max: ${TOMCAT_MAX_THREADS:250}
+      min-spare: ${TOMCAT_MIN_SPARE_THREADS:25}
+    accept-count: ${TOMCAT_ACCEPT_COUNT:300}
+    max-connections: ${TOMCAT_MAX_CONNECTIONS:1000}
+    connection-timeout: 15000
+
+spring:
+  application:
+    name: ramanujan-quiz-2026
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+  servlet:
+    multipart:
+      max-file-size: 15MB
+      max-request-size: 16MB
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/ramanujan_quiz_2026}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      pool-name: RamanujanQuizHikariPool
+      maximum-pool-size: ${HIKARI_MAX_POOL_SIZE:35}
+      minimum-idle: ${HIKARI_MIN_IDLE:10}
+      connection-timeout: 10000
+      idle-timeout: 300000
+      max-lifetime: 1800000
+      leak-detection-threshold: 15000
+      auto-commit: false
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: ${JPA_DDL_AUTO:update}
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        jdbc:
+          batch_size: 25
+          time_zone: UTC
+        order_inserts: true
+        order_updates: true
+        format_sql: false
+    show-sql: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,hikari
+  endpoint:
+    health:
+      show-details: when_authorized
+
+app:
+  jwt:
+    # Override in production with a strong 256-bit+ random secret via JWT_SECRET env var
+    secret: ${JWT_SECRET:ChangeThisInProduction-RamanujanBirthdayMathQuiz2026-StrongSecretKey-1729}
+    admin-expiration-minutes: ${JWT_ADMIN_EXP_MINUTES:480}
+    student-expiration-minutes: ${JWT_STUDENT_EXP_MINUTES:180}
+  admin:
+    bootstrap-username: ${ADMIN_USERNAME:admin}
+    bootstrap-password: ${ADMIN_PASSWORD:Ramanujan@2026}
+    bootstrap-full-name: ${ADMIN_FULL_NAME:Quiz Administrator}
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173,http://127.0.0.1:5173}
+  certificates:
+    storage-dir: ${CERT_STORAGE_DIR:./uploads/certificates}
+  rate-limit:
+    enabled: ${RATE_LIMIT_ENABLED:true}
+    # Generous per-IP defaults to accommodate 500-600 students sharing college lab NAT IPs
+    requests-per-minute-per-ip: ${RATE_LIMIT_PER_IP_PER_MIN:6000}
+    admin-login-per-minute-per-ip: ${RATE_LIMIT_ADMIN_LOGIN_PER_MIN:20}

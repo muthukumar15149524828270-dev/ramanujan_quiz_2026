@@ -1,0 +1,17 @@
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+
+server:
+  forward-headers-strategy: framework
+  error:
+    include-stacktrace: never
+    include-message: never
+
+logging:
+  level:
+    com.college.ramanujanquiz: INFO
+    org.springframework.security: WARN
+    com.zaxxer.hikari: INFO
