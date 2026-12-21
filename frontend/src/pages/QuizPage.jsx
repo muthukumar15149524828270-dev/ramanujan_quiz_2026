@@ -156,19 +156,12 @@ export default function QuizPage() {
     return () => clearInterval(hb);
   }, [session, loading]);
 
-  // STRICT ANTI-CHEATING LISTENERS (No warnings, no confirmation popups, immediate submit)
+  // Navigation & shortcut guards (tab switching is allowed)
   useEffect(() => {
     if (!session || loading) return;
 
     // Push a dummy history state so browser Back triggers popstate -> immediate submit
     window.history.pushState({ rmqQuizGuard: true }, '', window.location.href);
-
-    const handleVisibilityChange = () => {
-      if (document.hidden && !submittedRef.current) {
-        beaconSubmitQuiz('TAB_SWITCH');
-        forceSubmit('TAB_SWITCH');
-      }
-    };
 
     const handlePageHide = () => {
       if (!submittedRef.current) {
@@ -193,13 +186,11 @@ export default function QuizPage() {
       }
     };
 
-    document.addEventListener('visibilitychange', handleVisibilityChange);
     window.addEventListener('pagehide', handlePageHide);
     window.addEventListener('popstate', handlePopState);
     window.addEventListener('keydown', handleKeyGuard);
 
     return () => {
-      document.removeEventListener('visibilitychange', handleVisibilityChange);
       window.removeEventListener('pagehide', handlePageHide);
       window.removeEventListener('popstate', handlePopState);
       window.removeEventListener('keydown', handleKeyGuard);
@@ -428,10 +419,10 @@ export default function QuizPage() {
           />
 
           <div className="rounded-2xl border border-navy-800/15 bg-navy-900 p-4 text-xs text-skyaccent-100/85">
-            <p className="font-bold text-gold-300">Active Proctoring</p>
+            <p className="font-bold text-gold-300">Active Attempt</p>
             <p className="mt-1 leading-relaxed">
-              Do not switch tabs, minimize, reload, or navigate back. Any exit event immediately
-              submits your saved answers.
+              Do not reload, close, or navigate back from this page. Leaving the quiz page
+              immediately submits your saved answers.
             </p>
           </div>
         </aside>

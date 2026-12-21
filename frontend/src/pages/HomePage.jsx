@@ -263,9 +263,8 @@ export default function HomePage() {
                 if you:
               </p>
               <ul className="mt-3 space-y-1.5 text-sm font-medium text-red-900">
-                <li>• Switch to another browser tab</li>
-                <li>• Minimize the browser window</li>
                 <li>• Reload the quiz page</li>
+                <li>• Close the quiz tab</li>
                 <li>• Navigate away or press Back</li>
               </ul>
             </div>

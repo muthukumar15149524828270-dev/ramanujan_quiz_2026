@@ -236,9 +236,8 @@ export default function RegisterPage() {
             <div className="flex items-start gap-2.5 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs leading-relaxed text-amber-900">
               <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
               <span>
-                <strong>Before clicking Start Quiz:</strong> Close all other tabs and apps. Switching
-                tabs, reloading, minimizing, or leaving the quiz page immediately auto-submits your
-                attempt with no warning or second chance.
+                <strong>Before clicking Start Quiz:</strong> Do not reload, close, or press Back
+                during the quiz. Leaving the quiz page immediately auto-submits your saved answers.
               </span>
             </div>
 
