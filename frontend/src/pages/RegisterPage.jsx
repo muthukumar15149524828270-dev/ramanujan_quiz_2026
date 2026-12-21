@@ -111,7 +111,7 @@ export default function RegisterPage() {
                 maxLength={150}
                 value={form.fullName}
                 onChange={handleChange}
-                placeholder="Enter your full name (used on certificate)"
+                placeholder="Enter your full name in capital letter for certificate"
                 className="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm text-navy-900 outline-none transition focus:border-navy-700 focus:ring-4 focus:ring-skyaccent-100"
               />
             </div>
