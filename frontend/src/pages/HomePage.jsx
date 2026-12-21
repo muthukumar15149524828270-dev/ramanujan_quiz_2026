@@ -41,7 +41,7 @@ export default function HomePage() {
     }
   };
 
-  const collegeName = info?.collegeName || 'Department of Mathematics & Engineering';
+  const collegeName = info?.collegeName || 'Department of Science and Humanities';
   const eventTitle = info?.eventTitle || 'Ramanujan Birthday Mathematics Quiz 2026';
   const eventSubtitle =
     info?.eventSubtitle || 'Engineering Mathematics – Matrix and Calculus (Set A)';

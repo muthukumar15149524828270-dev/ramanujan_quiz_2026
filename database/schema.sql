@@ -157,7 +157,7 @@ CREATE INDEX IF NOT EXISTS idx_certificates_student ON certificates (student_id)
 -- -----------------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS quiz_settings (
     id                        INTEGER      PRIMARY KEY CHECK (id = 1),
-    college_name              VARCHAR(200) NOT NULL DEFAULT 'Department of Mathematics & Engineering',
+    college_name              VARCHAR(200) NOT NULL DEFAULT 'Department of Science and Humanities',
     event_title               VARCHAR(200) NOT NULL DEFAULT 'Ramanujan Birthday Mathematics Quiz 2026',
     event_subtitle            VARCHAR(200) NOT NULL DEFAULT 'Engineering Mathematics – Matrix and Calculus (Set A)',
     event_date                VARCHAR(60)  NOT NULL DEFAULT '22 December 2026',

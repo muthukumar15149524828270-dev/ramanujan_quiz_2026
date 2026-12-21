@@ -12,7 +12,7 @@ export default function BrandHeader({ collegeName, eventDate, showAdminLink = tr
           </div>
           <div className="min-w-0">
             <p className="truncate font-display text-sm font-bold tracking-wide text-gold-300 sm:text-base">
-              {collegeName || 'Department of Mathematics & Engineering'}
+              {collegeName || 'Department of Science and Humanities'}
             </p>
             {!compact && (
               <p className="truncate text-xs text-skyaccent-100/80">

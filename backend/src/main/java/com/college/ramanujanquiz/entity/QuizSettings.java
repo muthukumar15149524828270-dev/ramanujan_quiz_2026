@@ -10,7 +10,7 @@ public class QuizSettings {
     private Integer id = 1;
 
     @Column(name = "college_name", nullable = false, length = 200)
-    private String collegeName = "Department of Mathematics & Engineering";
+    private String collegeName = "Department of Science and Humanities";
 
     @Column(name = "event_title", nullable = false, length = 200)
     private String eventTitle = "Ramanujan Birthday Mathematics Quiz 2026";
