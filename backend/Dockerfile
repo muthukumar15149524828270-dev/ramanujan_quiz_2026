@@ -17,4 +17,4 @@ ENV PORT=8080 \
     SPRING_PROFILES_ACTIVE=prod \
     CERT_STORAGE_DIR=/var/data/ramanujan-quiz/certificates
 EXPOSE 8080
-ENTRYPOINT ["java", "-Xms512m", "-Xmx1536m", "-jar", "app.jar"]
+ENTRYPOINT ["java", "-XX:+UseContainerSupport", "-XX:InitialRAMPercentage=25.0", "-XX:MaxRAMPercentage=70.0", "-jar", "app.jar"]
