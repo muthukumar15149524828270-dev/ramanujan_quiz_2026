@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   Activity,
@@ -58,6 +58,66 @@ export default function AdminDashboardPage() {
   const [loading, setLoading] = useState(true);
   const [toast, setToast] = useState({ type: '', text: '' });
   const [uploading, setUploading] = useState(false);
+  const [draggingField, setDraggingField] = useState(null);
+  const [activeField, setActiveField] = useState('name');
+  const previewContainerRef = useRef(null);
+
+  const certFields = settings
+    ? [
+        { id: 'name', label: 'Student Name', text: 'SRINIVASA RAMANUJAN', xKey: 'certNameXPct', yKey: 'certNameYPct', sizeKey: 'certNameFontSize', showKey: null, show: true, bold: true },
+        { id: 'reg', label: 'Register Number', text: 'Register No: 72072xxxxxxx', xKey: 'certRegXPct', yKey: 'certRegYPct', sizeKey: 'certRegFontSize', showKey: 'certShowRegNo', show: settings.certShowRegNo, bold: false },
+        { id: 'dept', label: 'Department & Year', text: 'CSE | III Year', xKey: 'certDeptXPct', yKey: 'certDeptYPct', sizeKey: 'certDeptFontSize', showKey: 'certShowDept', show: settings.certShowDept, bold: false },
+        { id: 'score', label: 'Score', text: 'Score Achieved: 23 / 25 (Qualified)', xKey: 'certScoreXPct', yKey: 'certScoreYPct', sizeKey: 'certScoreFontSize', showKey: 'certShowScore', show: settings.certShowScore, bold: true },
+        { id: 'event', label: 'Event Title', text: settings.eventTitle, xKey: 'certEventXPct', yKey: 'certEventYPct', sizeKey: 'certEventFontSize', showKey: 'certShowEvent', show: settings.certShowEvent, bold: false },
+        { id: 'date', label: 'Event Date', text: `Date: ${settings.eventDate}`, xKey: 'certDateXPct', yKey: 'certDateYPct', sizeKey: 'certDateFontSize', showKey: 'certShowDate', show: settings.certShowDate, bold: false },
+        { id: 'certId', label: 'Certificate ID', text: 'Certificate ID: RMQ2026-SAMPLE99', xKey: 'certIdXPct', yKey: 'certIdYPct', sizeKey: 'certIdFontSize', showKey: 'certShowId', show: settings.certShowId, bold: false },
+      ]
+    : [];
+
+  const updateFieldFromPointer = (field, clientX, clientY) => {
+    const rect = previewContainerRef.current?.getBoundingClientRect();
+    if (!rect || rect.width === 0 || rect.height === 0) return;
+
+    let xPct = (clientX - rect.left) / rect.width;
+    let yPct = (clientY - rect.top) / rect.height;
+
+    xPct = Math.max(0.03, Math.min(0.97, xPct));
+    yPct = Math.max(0.03, Math.min(0.97, yPct));
+
+    // Gentle center snap so aligning names/scores horizontally is effortless
+    if (Math.abs(xPct - 0.5) < 0.015) xPct = 0.5;
+    if (Math.abs(yPct - 0.5) < 0.015) yPct = 0.5;
+
+    xPct = Math.round(xPct * 1000) / 1000;
+    yPct = Math.round(yPct * 1000) / 1000;
+
+    setSettings((prev) => ({
+      ...prev,
+      [field.xKey]: xPct,
+      [field.yKey]: yPct,
+    }));
+  };
+
+  const handleFieldPointerDown = (e, field) => {
+    e.preventDefault();
+    e.stopPropagation();
+    e.currentTarget.setPointerCapture?.(e.pointerId);
+    setActiveField(field.id);
+    setDraggingField(field);
+    updateFieldFromPointer(field, e.clientX, e.clientY);
+  };
+
+  const handlePreviewPointerMove = (e) => {
+    if (!draggingField) return;
+    e.preventDefault();
+    updateFieldFromPointer(draggingField, e.clientX, e.clientY);
+  };
+
+  const handlePreviewPointerUp = () => {
+    if (draggingField) {
+      setDraggingField(null);
+    }
+  };
 
   const showToast = (type, text) => {
     setToast({ type, text });
@@ -783,16 +843,16 @@ export default function AdminDashboardPage() {
                   />
                 </div>
 
-                {[
-                  { label: 'Student Name', xKey: 'certNameXPct', yKey: 'certNameYPct', sizeKey: 'certNameFontSize', showKey: null },
-                  { label: 'Register Number', xKey: 'certRegXPct', yKey: 'certRegYPct', sizeKey: 'certRegFontSize', showKey: 'certShowRegNo' },
-                  { label: 'Department & Year', xKey: 'certDeptXPct', yKey: 'certDeptYPct', sizeKey: 'certDeptFontSize', showKey: 'certShowDept' },
-                  { label: 'Score', xKey: 'certScoreXPct', yKey: 'certScoreYPct', sizeKey: 'certScoreFontSize', showKey: 'certShowScore' },
-                  { label: 'Event Title', xKey: 'certEventXPct', yKey: 'certEventYPct', sizeKey: 'certEventFontSize', showKey: 'certShowEvent' },
-                  { label: 'Event Date', xKey: 'certDateXPct', yKey: 'certDateYPct', sizeKey: 'certDateFontSize', showKey: 'certShowDate' },
-                  { label: 'Certificate ID', xKey: 'certIdXPct', yKey: 'certIdYPct', sizeKey: 'certIdFontSize', showKey: 'certShowId' },
-                ].map((f) => (
-                  <div key={f.label} className="rounded-xl border border-slate-100 bg-slate-50 p-3 text-xs">
+                {certFields.map((f) => (
+                  <div
+                    key={f.id}
+                    onClick={() => setActiveField(f.id)}
+                    className={`rounded-xl border p-3 text-xs transition ${
+                      activeField === f.id
+                        ? 'border-gold-500 bg-gold-100/35 ring-1 ring-gold-400/50'
+                        : 'border-slate-100 bg-slate-50'
+                    }`}
+                  >
                     <div className="flex items-center justify-between font-bold text-navy-900">
                       <span>{f.label}</span>
                       {f.showKey && (
@@ -810,7 +870,7 @@ export default function AdminDashboardPage() {
                       <label>
                         X ({Math.round(settings[f.xKey] * 100)}%)
                         <input
-                          type="range" min="0.05" max="0.95" step="0.01"
+                          type="range" min="0.03" max="0.97" step="0.005"
                           value={settings[f.xKey]}
                           onChange={(e) => setSettings({ ...settings, [f.xKey]: Number(e.target.value) })}
                           className="w-full"
@@ -819,7 +879,7 @@ export default function AdminDashboardPage() {
                       <label>
                         Y ({Math.round(settings[f.yKey] * 100)}%)
                         <input
-                          type="range" min="0.05" max="0.95" step="0.01"
+                          type="range" min="0.03" max="0.97" step="0.005"
                           value={settings[f.yKey]}
                           onChange={(e) => setSettings({ ...settings, [f.yKey]: Number(e.target.value) })}
                           className="w-full"
@@ -850,17 +910,49 @@ export default function AdminDashboardPage() {
             </div>
 
             <div className="lg:col-span-7">
-              <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-                <h3 className="text-sm font-bold text-navy-900">Live Alignment Preview</h3>
-                <p className="mb-3 text-xs text-slate-500">
-                  Preview shows approximate placement over your template. Generated PDF preserves exact original dimensions.
-                </p>
+              <div className="sticky top-28 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <h3 className="text-sm font-bold text-navy-900">
+                      Interactive Certificate Preview
+                    </h3>
+                    <p className="text-xs text-slate-500">
+                      Drag any text field directly onto your certificate to position it (auto-snaps to center), then click <strong>Save Alignment Settings</strong>.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => handleSaveSettings()}
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-navy-900 px-3 py-1.5 text-xs font-bold text-gold-300 hover:bg-navy-800"
+                  >
+                    <Save className="h-3.5 w-3.5" />
+                    Save
+                  </button>
+                </div>
 
-                <div className="relative overflow-hidden rounded-xl border border-slate-300 bg-slate-100 aspect-[1.414/1]">
+                <div
+                  ref={previewContainerRef}
+                  onPointerMove={handlePreviewPointerMove}
+                  onPointerUp={handlePreviewPointerUp}
+                  onPointerCancel={handlePreviewPointerUp}
+                  onPointerLeave={handlePreviewPointerUp}
+                  className="relative mt-3 select-none touch-none overflow-hidden rounded-xl border border-slate-300 bg-slate-100"
+                  style={{
+                    aspectRatio:
+                      settings.templateWidthPx && settings.templateHeightPx
+                        ? `${settings.templateWidthPx} / ${settings.templateHeightPx}`
+                        : '1.414 / 1',
+                  }}
+                >
                   {templatePreviewUrl && settings.templateContentType !== 'application/pdf' ? (
-                    <img src={templatePreviewUrl} alt="Certificate template" className="h-full w-full object-contain" />
+                    <img
+                      src={templatePreviewUrl}
+                      alt="Certificate template"
+                      draggable={false}
+                      className="pointer-events-none h-full w-full object-fill"
+                    />
                   ) : (
-                    <div className="flex h-full w-full flex-col items-center justify-center border-8 border-navy-900 bg-white p-6 text-center">
+                    <div className="pointer-events-none flex h-full w-full flex-col items-center justify-center border-8 border-navy-900 bg-white p-6 text-center">
                       <p className="font-display text-sm uppercase tracking-widest text-navy-900">
                         {settings.collegeName}
                       </p>
@@ -870,32 +962,58 @@ export default function AdminDashboardPage() {
                     </div>
                   )}
 
-                  {/* Overlay Markers */}
-                  {[
-                    { text: 'SRINIVASA RAMANUJAN', x: settings.certNameXPct, y: settings.certNameYPct, bold: true, show: true },
-                    { text: 'Register No: 23CS1001', x: settings.certRegXPct, y: settings.certRegYPct, show: settings.certShowRegNo },
-                    { text: 'CSE | III Year', x: settings.certDeptXPct, y: settings.certDeptYPct, show: settings.certShowDept },
-                    { text: 'Score Achieved: 23 / 25 (Qualified)', x: settings.certScoreXPct, y: settings.certScoreYPct, bold: true, show: settings.certShowScore },
-                    { text: settings.eventTitle, x: settings.certEventXPct, y: settings.certEventYPct, show: settings.certShowEvent },
-                    { text: `Date: ${settings.eventDate}`, x: settings.certDateXPct, y: settings.certDateYPct, show: settings.certShowDate },
-                    { text: 'Certificate ID: RMQ2026-SAMPLE99', x: settings.certIdXPct, y: settings.certIdYPct, show: settings.certShowId },
-                  ]
-                    .filter((m) => m.show)
-                    .map((m) => (
+                  {/* Alignment center guides while dragging */}
+                  {draggingField && (
+                    <>
                       <div
-                        key={m.text}
-                        className={`pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded bg-white/40 px-1.5 py-0.5 ${
-                          m.bold ? 'text-xs font-bold sm:text-sm' : 'text-[10px] font-medium'
+                        className={`pointer-events-none absolute inset-y-0 left-1/2 -translate-x-1/2 border-l border-dashed ${
+                          settings[draggingField.xKey] === 0.5 ? 'border-emerald-500 border-l-2' : 'border-navy-700/35'
                         }`}
-                        style={{
-                          left: `${m.x * 100}%`,
-                          top: `${m.y * 100}%`,
-                          color: settings.certTextColorHex,
-                        }}
-                      >
-                        {m.text}
-                      </div>
-                    ))}
+                      />
+                      <div
+                        className={`pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 border-t border-dashed ${
+                          settings[draggingField.yKey] === 0.5 ? 'border-emerald-500 border-t-2' : 'border-navy-700/35'
+                        }`}
+                      />
+                    </>
+                  )}
+
+                  {/* Draggable Overlay Fields */}
+                  {certFields
+                    .filter((f) => f.show)
+                    .map((f) => {
+                      const isDragging = draggingField?.id === f.id;
+                      const isSelected = activeField === f.id;
+                      return (
+                        <div
+                          key={f.id}
+                          role="button"
+                          tabIndex={0}
+                          onPointerDown={(e) => handleFieldPointerDown(e, f)}
+                          title={`Drag to move ${f.label} (${Math.round(settings[f.xKey] * 100)}%, ${Math.round(settings[f.yKey] * 100)}%)`}
+                          className={`absolute -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded px-2 py-0.5 transition-shadow ${
+                            isDragging
+                              ? 'z-20 cursor-grabbing border-2 border-gold-500 bg-white/85 shadow-lg ring-2 ring-gold-400/50'
+                              : isSelected
+                              ? 'z-10 cursor-grab border border-dashed border-navy-800 bg-white/65 shadow-sm'
+                              : 'z-10 cursor-grab border border-dashed border-transparent bg-white/40 hover:border-navy-700/60 hover:bg-white/70'
+                          } ${f.bold ? 'font-bold' : 'font-medium'}`}
+                          style={{
+                            left: `${settings[f.xKey] * 100}%`,
+                            top: `${settings[f.yKey] * 100}%`,
+                            color: settings.certTextColorHex,
+                            fontSize: `${Math.max(8, Math.round(settings[f.sizeKey] * 0.55))}px`,
+                          }}
+                        >
+                          {f.text}
+                          {isDragging && (
+                            <span className="ml-1.5 rounded bg-navy-900 px-1 py-0.5 font-mono text-[9px] font-bold text-gold-300">
+                              {Math.round(settings[f.xKey] * 100)}%, {Math.round(settings[f.yKey] * 100)}%
+                            </span>
+                          )}
+                        </div>
+                      );
+                    })}
                 </div>
               </div>
             </div>
