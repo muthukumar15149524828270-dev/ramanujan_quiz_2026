@@ -32,23 +32,8 @@ public interface QuizAttemptRepository extends JpaRepository<QuizAttempt, Long> 
     @Query("SELECT MAX(a.score) FROM QuizAttempt a WHERE a.status = 'SUBMITTED'")
     Integer findHighestScore();
 
-    @Query("""
-        SELECT a FROM QuizAttempt a JOIN FETCH a.student s
-        WHERE (:search IS NULL OR LOWER(s.registerNumber) LIKE LOWER(CONCAT('%', :search, '%'))
-               OR LOWER(s.fullName) LIKE LOWER(CONCAT('%', :search, '%')))
-          AND (:department IS NULL OR LOWER(s.department) = LOWER(:department))
-          AND (:yearOfStudy IS NULL OR LOWER(s.yearOfStudy) = LOWER(:yearOfStudy))
-          AND (:status IS NULL OR a.status = :status)
-          AND (:qualified IS NULL OR a.qualified = :qualified)
-        ORDER BY a.score DESC, s.registerNumber ASC
-        """)
-    List<QuizAttempt> searchAttempts(
-            @Param("search") String search,
-            @Param("department") String department,
-            @Param("yearOfStudy") String yearOfStudy,
-            @Param("status") AttemptStatus status,
-            @Param("qualified") Boolean qualified
-    );
+    @Query("SELECT a FROM QuizAttempt a JOIN FETCH a.student s ORDER BY a.score DESC, s.registerNumber ASC")
+    List<QuizAttempt> findAllWithStudentOrdered();
 
     @Query("SELECT a FROM QuizAttempt a WHERE a.status = 'IN_PROGRESS' AND a.expiresAt < :now")
     List<QuizAttempt> findExpiredInProgress(@Param("now") Instant now);

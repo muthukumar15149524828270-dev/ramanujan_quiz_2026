@@ -91,7 +91,34 @@ public class AdminService {
             } catch (IllegalArgumentException ignored) {}
         }
 
-        List<QuizAttempt> attempts = attemptRepository.searchAttempts(s, d, y, status, qualified);
+        String searchLower = s != null ? s.toLowerCase(Locale.ROOT) : null;
+        final AttemptStatus statusFilter = status;
+
+        List<QuizAttempt> attempts = attemptRepository.findAllWithStudentOrdered().stream()
+                .filter(a -> {
+                    Student st = a.getStudent();
+                    if (searchLower != null) {
+                        boolean regMatch = st.getRegisterNumber() != null
+                                && st.getRegisterNumber().toLowerCase(Locale.ROOT).contains(searchLower);
+                        boolean nameMatch = st.getFullName() != null
+                                && st.getFullName().toLowerCase(Locale.ROOT).contains(searchLower);
+                        if (!regMatch && !nameMatch) return false;
+                    }
+                    if (d != null && (st.getDepartment() == null || !st.getDepartment().equalsIgnoreCase(d))) {
+                        return false;
+                    }
+                    if (y != null && (st.getYearOfStudy() == null || !st.getYearOfStudy().equalsIgnoreCase(y))) {
+                        return false;
+                    }
+                    if (statusFilter != null && a.getStatus() != statusFilter) {
+                        return false;
+                    }
+                    if (qualified != null && a.isQualified() != qualified) {
+                        return false;
+                    }
+                    return true;
+                })
+                .toList();
         Map<Long, String> certCodes = new HashMap<>();
         certificateRepository.findAll().forEach(c -> certCodes.put(c.getAttempt().getId(), c.getCertificateCode()));
 
