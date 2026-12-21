@@ -260,8 +260,7 @@ export default function QuizPage() {
               Ramanujan Birthday Quiz 2026
             </p>
             <p className="truncate text-xs text-skyaccent-100/80">
-              {session.studentName} • <span className="font-mono">{session.registerNumber}</span> •{' '}
-              {session.department}
+              {session.studentName} • <span className="font-mono">{session.registerNumber}</span>
             </p>
           </div>
 

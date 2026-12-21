@@ -232,14 +232,6 @@ export default function ResultPage() {
                     {result.registerNumber}
                   </dd>
                 </div>
-                <div>
-                  <dt className="text-xs font-semibold uppercase text-slate-500">Department</dt>
-                  <dd className="mt-0.5 font-semibold text-navy-800">{result.department}</dd>
-                </div>
-                <div>
-                  <dt className="text-xs font-semibold uppercase text-slate-500">Year of Study</dt>
-                  <dd className="mt-0.5 font-semibold text-navy-800">{result.yearOfStudy}</dd>
-                </div>
               </dl>
             </div>
 

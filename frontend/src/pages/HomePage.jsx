@@ -224,7 +224,7 @@ export default function HomePage() {
 
             <ol className="mt-6 space-y-3.5 text-sm text-slate-700">
               {[
-                'All four registration details (Student Name, Register Number, Year of Study, and Department) are mandatory.',
+                'Both Student Name and Register Number are mandatory.',
                 'Each register number is allowed strictly ONE attempt. Duplicate registrations are automatically blocked.',
                 `The quiz consists of ${totalQuestions} multiple-choice questions (1 mark each, maximum ${totalQuestions} marks). Wrong and unanswered questions carry 0 marks.`,
                 'All answers are automatically saved to the server as you select them. You may navigate freely using Previous, Next, or the Question Palette (1–25).',

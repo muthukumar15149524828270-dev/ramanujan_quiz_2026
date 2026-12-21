@@ -5,30 +5,12 @@ import { api, extractErrorMessage, setStudentSession } from '../api/client';
 import BrandHeader from '../components/BrandHeader';
 import Footer from '../components/Footer';
 
-const YEARS = ['I Year', 'II Year', 'III Year', 'IV Year'];
-const DEPARTMENTS = [
-  'CSE',
-  'IT',
-  'AI & DS',
-  'ECE',
-  'EEE',
-  'MECH',
-  'CIVIL',
-  'BME',
-  'CHEM',
-  'Mathematics / S&H',
-  'Other',
-];
-
 export default function RegisterPage() {
   const navigate = useNavigate();
   const [info, setInfo] = useState(null);
   const [form, setForm] = useState({
     fullName: '',
     registerNumber: '',
-    yearOfStudy: '',
-    department: '',
-    customDepartment: '',
   });
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
@@ -53,12 +35,9 @@ export default function RegisterPage() {
 
     const fullName = form.fullName.trim();
     const regNo = normalizedPreview;
-    const yearOfStudy = form.yearOfStudy.trim();
-    const department =
-      form.department === 'Other' ? form.customDepartment.trim() : form.department.trim();
 
-    if (!fullName || !regNo || !yearOfStudy || !department) {
-      setError('All four fields are mandatory. Please fill in every detail.');
+    if (!fullName || !regNo) {
+      setError('Both Student Name and Register Number are mandatory.');
       return;
     }
 
@@ -67,8 +46,9 @@ export default function RegisterPage() {
       const res = await api.post('/api/quiz/register', {
         fullName,
         registerNumber: regNo,
-        yearOfStudy,
-        department,
+        // Sent as 'N/A' for compatibility with the backend @NotBlank schema
+        yearOfStudy: 'N/A',
+        department: 'N/A',
       });
       const session = res.data;
       setStudentSession(session.attemptToken, session.attemptUid);
@@ -151,7 +131,7 @@ export default function RegisterPage() {
                 maxLength={50}
                 value={form.registerNumber}
                 onChange={handleChange}
-                placeholder="e.g., 23CS1045"
+                placeholder="72072xxxxxxx"
                 className="w-full rounded-xl border border-slate-300 px-4 py-3 font-mono text-sm uppercase tracking-wider text-navy-900 outline-none transition focus:border-navy-700 focus:ring-4 focus:ring-skyaccent-100"
               />
               {normalizedPreview && (
@@ -160,78 +140,6 @@ export default function RegisterPage() {
                 </p>
               )}
             </div>
-
-            <div className="grid gap-5 sm:grid-cols-2">
-              <div>
-                <label
-                  htmlFor="yearOfStudy"
-                  className="mb-1.5 block text-sm font-semibold text-navy-900"
-                >
-                  Year of Study <span className="text-red-600">*</span>
-                </label>
-                <select
-                  id="yearOfStudy"
-                  name="yearOfStudy"
-                  required
-                  value={form.yearOfStudy}
-                  onChange={handleChange}
-                  className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-navy-900 outline-none transition focus:border-navy-700 focus:ring-4 focus:ring-skyaccent-100"
-                >
-                  <option value="">Select Year</option>
-                  {YEARS.map((y) => (
-                    <option key={y} value={y}>
-                      {y}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <div>
-                <label
-                  htmlFor="department"
-                  className="mb-1.5 block text-sm font-semibold text-navy-900"
-                >
-                  Department <span className="text-red-600">*</span>
-                </label>
-                <select
-                  id="department"
-                  name="department"
-                  required
-                  value={form.department}
-                  onChange={handleChange}
-                  className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-navy-900 outline-none transition focus:border-navy-700 focus:ring-4 focus:ring-skyaccent-100"
-                >
-                  <option value="">Select Department</option>
-                  {DEPARTMENTS.map((d) => (
-                    <option key={d} value={d}>
-                      {d}
-                    </option>
-                  ))}
-                </select>
-              </div>
-            </div>
-
-            {form.department === 'Other' && (
-              <div>
-                <label
-                  htmlFor="customDepartment"
-                  className="mb-1.5 block text-sm font-semibold text-navy-900"
-                >
-                  Specify Department <span className="text-red-600">*</span>
-                </label>
-                <input
-                  id="customDepartment"
-                  name="customDepartment"
-                  type="text"
-                  required
-                  maxLength={100}
-                  value={form.customDepartment}
-                  onChange={handleChange}
-                  placeholder="Enter department name"
-                  className="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm text-navy-900 outline-none transition focus:border-navy-700 focus:ring-4 focus:ring-skyaccent-100"
-                />
-              </div>
-            )}
 
             <div className="flex items-start gap-2.5 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs leading-relaxed text-amber-900">
               <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
