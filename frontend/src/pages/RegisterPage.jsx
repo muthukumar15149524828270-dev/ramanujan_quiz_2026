@@ -98,7 +98,7 @@ export default function RegisterPage() {
           <div className="bg-navy-900 px-6 py-6 text-white sm:px-8">
             <div className="inline-flex items-center gap-2 rounded-full border border-gold-400/40 bg-navy-800 px-3 py-1 text-xs font-semibold text-gold-300">
               <UserCheck className="h-3.5 w-3.5" />
-              Participant Registration • Set A
+              Participant Registration
             </div>
             <h1 className="mt-3 font-display text-2xl font-bold sm:text-3xl">
               Register &amp; Begin Quiz

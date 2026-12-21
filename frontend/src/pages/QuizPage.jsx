@@ -257,7 +257,7 @@ export default function QuizPage() {
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <div className="min-w-0">
             <p className="truncate font-display text-sm font-bold text-gold-300 sm:text-base">
-              Ramanujan Birthday Quiz 2026 • Set A
+              Ramanujan Birthday Quiz 2026
             </p>
             <p className="truncate text-xs text-skyaccent-100/80">
               {session.studentName} • <span className="font-mono">{session.registerNumber}</span> •{' '}

@@ -517,7 +517,7 @@ export default function AdminDashboardPage() {
           <div className="space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="font-display text-xl font-bold text-navy-900">
-                Set A Question Bank ({questions.length} Questions)
+                Question Bank ({questions.length} Questions)
               </h2>
               <span className="rounded-lg bg-skyaccent-100 px-3 py-1 text-xs font-semibold text-navy-800">
                 Answer key is protected and never sent to students

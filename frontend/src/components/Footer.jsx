@@ -6,7 +6,7 @@ export default function Footer({ collegeName }) {
       <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-6 text-center text-xs sm:flex-row sm:px-6 sm:text-left">
         <p>
           <span className="font-semibold text-gold-300">Ramanujan Birthday Mathematics Quiz 2026</span>
-          {' '}• Set A • {collegeName || 'Department of Science and Humanities'}
+          {' '}• {collegeName || 'Department of Science and Humanities'}
         </p>
         <p className="text-skyaccent-200/60">
           Commemorating Srinivasa Ramanujan (22 Dec 1887 – 26 Apr 1920) • Taxicab Number 1729

@@ -43,8 +43,6 @@ export default function HomePage() {
 
   const collegeName = info?.collegeName || 'Department of Science and Humanities';
   const eventTitle = info?.eventTitle || 'Ramanujan Birthday Mathematics Quiz 2026';
-  const eventSubtitle =
-    info?.eventSubtitle || 'Engineering Mathematics – Matrix and Calculus (Set A)';
   const eventDate = info?.eventDate || '22 December 2026';
   const totalQuestions = info?.totalQuestions ?? 25;
   const durationMinutes = info?.durationMinutes ?? 25;
@@ -65,7 +63,7 @@ export default function HomePage() {
           <div className="lg:col-span-7">
             <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-gold-400/40 bg-navy-800/80 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-gold-300">
               <Sparkles className="h-3.5 w-3.5" />
-              <span>National Mathematics Day • Set A</span>
+              <span>National Mathematics Day</span>
             </div>
 
             <p className="text-sm font-medium uppercase tracking-[0.18em] text-skyaccent-200 sm:text-base">
@@ -75,10 +73,6 @@ export default function HomePage() {
             <h1 className="mt-2 font-display text-3xl font-bold leading-tight text-white sm:text-5xl lg:text-[3.4rem]">
               {eventTitle}
             </h1>
-
-            <p className="mt-3 text-base font-medium text-skyaccent-100/90 sm:text-lg">
-              {eventSubtitle}
-            </p>
 
             <div className="mt-6 flex flex-wrap gap-3 text-sm">
               <span className="inline-flex items-center gap-2 rounded-xl border border-skyaccent-200/20 bg-navy-800/80 px-3.5 py-2 text-skyaccent-100">
@@ -179,7 +173,7 @@ export default function HomePage() {
             {
               label: 'Total Questions',
               value: `${totalQuestions} MCQs`,
-              sub: 'Set A (Fixed Order)',
+              sub: 'Fixed Order',
               icon: BookOpen,
             },
             {

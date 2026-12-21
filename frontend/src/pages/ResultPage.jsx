@@ -248,7 +248,7 @@ export default function ResultPage() {
               <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
                 <div className="flex items-center gap-2 text-navy-900">
                   <BookOpenCheck className="h-5 w-5 text-gold-600" />
-                  <h2 className="font-display text-lg font-bold">Official Answer Key (Set A)</h2>
+                  <h2 className="font-display text-lg font-bold">Official Answer Key</h2>
                 </div>
                 <div className="mt-4 divide-y divide-slate-100">
                   {answerKey.map((item) => (
